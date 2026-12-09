@@ -2,6 +2,71 @@ import { SamplePile } from '../types';
 
 export const SAMPLE_PILES: SamplePile[] = [
   {
+    id: 'pile-laundry-hangers',
+    title: 'Laundry Basket & Hangers',
+    subtitle: '5 items · Real move-out photo',
+    description: 'White laundry hamper packed with ~30 plastic hangers, a woven rope bin, a teal shelf caddy, and a cordless vacuum in the corner.',
+    imageUrl: '/assets/aistudio/IMG_4998-preview_1b0181d9.jpg',
+    items: [
+      {
+        id: 'item-lh-1',
+        category: 'laundry_basket',
+        label: 'White plastic laundry basket',
+        quantity: 1,
+        condition: 'good',
+        confidence: 'high',
+        note: 'Large ventilated plastic hamper with gray handles.',
+        needsConditionCheck: false,
+        isConditionConfirmed: true
+      },
+      {
+        id: 'item-lh-2',
+        category: 'hangers',
+        label: 'White plastic coat hangers',
+        quantity: 30,
+        condition: 'good',
+        confidence: 'high',
+        note: 'Clean bundle of standard white tubular plastic hangers.',
+        needsConditionCheck: false,
+        isConditionConfirmed: true
+      },
+      {
+        id: 'item-lh-3',
+        category: 'laundry_basket',
+        label: 'Woven rope storage basket',
+        quantity: 1,
+        condition: 'good',
+        confidence: 'high',
+        note: 'Cream coiled cotton rope bin tucked inside the hamper.',
+        needsConditionCheck: false,
+        isConditionConfirmed: true
+      },
+      {
+        id: 'item-lh-4',
+        category: 'other',
+        label: 'Teal plastic storage caddy',
+        quantity: 1,
+        condition: 'good',
+        confidence: 'medium',
+        note: 'Small turquoise floral-cutout desk/shelf organizer.',
+        needsConditionCheck: false,
+        isConditionConfirmed: true
+      },
+      {
+        id: 'item-lh-5',
+        category: 'other',
+        label: 'Electrolux cordless stick vacuum',
+        quantity: 1,
+        condition: 'unclear',
+        confidence: 'medium',
+        note: 'Spotted in the background—confirm if included and working.',
+        needsConditionCheck: true,
+        conditionCheckQuestion: 'Are you donating the cordless vacuum in the background, and does it still charge and run properly?',
+        isConditionConfirmed: false
+      }
+    ]
+  },
+  {
     id: 'pile-dorm-cleanout',
     title: 'Dorm Room Cleanout',
     subtitle: '5 items · Bedding, appliances & essentials',

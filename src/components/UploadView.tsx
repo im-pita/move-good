@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Camera, Image as ImageIcon, Sparkles, ArrowRight, UploadCloud, X } from 'lucide-react';
+import { Camera, Image as ImageIcon, Sparkles, ArrowRight, X } from 'lucide-react';
 import { SAMPLE_PILES } from '../data/samplePiles';
 import { SamplePile } from '../types';
 
@@ -239,25 +239,32 @@ export const UploadView: React.FC<UploadViewProps> = ({
           <p className="text-xs font-semibold text-stone-600 uppercase tracking-wide">
             Or pick a prepared move-out pile:
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {SAMPLE_PILES.map((pile) => {
               const isSelected = selectedPileId === pile.id;
               return (
                 <button
                   key={pile.id}
                   onClick={() => handleSelectPreset(pile)}
-                  className={`text-left p-2.5 rounded-2xl border transition-all ${
+                  className={`flex items-center gap-2.5 text-left p-2 rounded-2xl border transition-all ${
                     isSelected
                       ? 'border-[#163323] bg-[#FAF8F2] ring-2 ring-[#163323]/20 shadow-xs'
                       : 'border-stone-200 bg-white/70 hover:bg-white hover:border-stone-300'
                   }`}
                 >
-                  <p className="text-xs font-bold text-slate-900 truncate">
-                    {pile.title}
-                  </p>
-                  <p className="text-[11px] text-stone-500 mt-0.5 line-clamp-1">
-                    {pile.subtitle}
-                  </p>
+                  <img
+                    src={pile.imageUrl}
+                    alt={pile.title}
+                    className="w-11 h-11 rounded-xl object-cover shrink-0 border border-stone-200/80 bg-stone-100"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs font-bold text-slate-900 truncate">
+                      {pile.title}
+                    </p>
+                    <p className="text-[11px] text-stone-500 mt-0.5 line-clamp-1">
+                      {pile.subtitle}
+                    </p>
+                  </div>
                 </button>
               );
             })}
